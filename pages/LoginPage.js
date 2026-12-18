@@ -9,14 +9,14 @@ class LoginPage {
     async login(username, password) {
         await this.username_field.fill(username);
         await this.password_field.fill(password);
-        // await this.loginButton.scrollIntoViewIfNeeded();
-        // await this.loginButton.waitFor({ state: 'visible' });
-        await this.loginButton.click({ force: true });
+        await this.loginButton.click();
     }
 
-    async openTestApp(url) {
+    async openTestApp(url){
         await this.page.goto(url);
     }
 
+    
 }
+
 module.exports = { LoginPage };

@@ -1,0 +1,5 @@
+C:\Jv\GitQAMokymai\playwright-automation-2026\playwright-automation-2026\testdata\testData.csv
+[
+  { product: 'Accessories', itemsInCart: '1' },
+  { product: 'Laptops', itemsInCart: '1' }
+]

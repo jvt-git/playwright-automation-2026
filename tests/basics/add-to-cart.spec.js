@@ -1,6 +1,5 @@
 require('dotenv').config();
-
-const { test } = require('@playwright/test');
+const { test, expect } = require('@playwright/test');
 const { LoginPage } = require('../../pages/LoginPage');
 const { DashboardPage } = require('../../pages/DashboardPage');
 const { ProductDetailsPage } = require('../../pages/ProductDetailsPage');
@@ -29,6 +28,7 @@ const { readCSV } = require('../../utils/fileUtils');
 // }) 
 // OR this way >  test("@smoke Product search and add to cart", async ({ page }) =>
 test("Product search and add to cart", { tag: ['@reg', '@smoke'] }, async ({ page }) => {
+    // test('@basictests Product search and add to cart', async ({ page }) => {
 
     const loginPage = new LoginPage(page);
     const dashboardPage = new DashboardPage(page);
@@ -56,9 +56,14 @@ test("Product search and add to cart", { tag: ['@reg', '@smoke'] }, async ({ pag
     // Select first product from searched items - Product details page opens 
     await dashboardPage.clickOnFirstProductFromList();
 
+
     // Click on "Add to Cart" button - Product should get added to cart
+  const expectedCount =
     await productDetailsPage.addProductToCart();
-    await productDetailsPage.checkIfProductAddedSuccessfully(itemsInCart);
+
+await productDetailsPage.checkIfProductAddedSuccessfully(
+    expectedCount
+);
 
     // Logout from portal - User should get logged out
     await topMenuPage.logoutFromApp();

@@ -1,4 +1,4 @@
-const { readDataFromFile } = require("../utils/fileUtils");
+const { readDataFromFile } = require('../utils/fileUtils');
 const { expect } = require("@playwright/test");
 
 class OrderDetailsPage {

@@ -19,14 +19,13 @@ export default defineConfig({
   fullyParallel: false,
   // workers can be 1, 2, 3
   workers: 1,
-
+  // Reporters in www.playwright > list reports
   reporter: [
-    ['list'],
-    ['html', { outputFolder: 'reports' }]
+    ['allure-playwright', {resultsDir: 'allure-rp'}], ['html', {outputFolder: 'reports'}],['json', {outputFile: 'reports/samplejsonreport.json'}],['dot'],['line'],['github'],['list']
   ],
   // reporter: process.env.CI ? 'github' : 'html',
   timeout: 30000,
-  // haw many times ti retry 1 , 2 or 3
+  // how many times to retry 1 , 2 or 3
   retries: 1,
   expect: {
     timeout: 10000,
@@ -37,7 +36,7 @@ export default defineConfig({
     // trace: 'retain-on-first-retry',
     trace: 'retain-on-first-failure',
     browserName: 'chromium',
-    headless: true,
+    // headless: true,
     locale: 'en-US',
     timezoneId: 'America/Los_Angeles',
     colorScheme: 'light',
@@ -46,28 +45,28 @@ export default defineConfig({
     video: 'on-first-retry'
   },
   projects: [
+      {
+    //     // specific project
+        name: 'chrome',
+        use: {
+          ...devices['Desktop Chrome'],
+          headless: false,
+          // viewport: { width: 200, height: 100 },
+          // Emulation options at www.playwright.com
+          locale: 'en-US',
+          timezoneId: 'America/Los_Angeles',
+          colorScheme: 'dark',
+          ignoreHTTPSErrors: false
+        }
+      },
+    // įjungti testus kitose naršyklėse > npx playwright test order-history-and-tracking  --project='safari'
     {
-      // specific project
-      name: 'chrome',
+      name: 'firefox',
       use: {
-        ...devices['Desktop Chrome'],
-        headless: false,
-        // viewport: { width: 200, height: 100 },
-        // Emulation options at www.playwright.com
-        locale: 'en-US',
-        timezoneId: 'America/Los_Angeles',
-        colorScheme: 'dark',
-        ignoreHTTPSErrors: false
+        ...devices['Desktop Firefox'],
+        // headless: false,
       }
     },
-    // įjungti testus kitose naršyklėse > npx playwright test order-history-and-tracking  --project='safari'
-    // {
-    //   name: 'firefox',
-    //   use: {
-    //     ...devices['Desktop Firefox'],
-    //     // headless: false,
-    //   }
-    // },
     {
       name: 'safari',
       use: {
@@ -80,13 +79,13 @@ export default defineConfig({
     // npx playwright test --project="iPhone15-pro-landscape" -g "Serial tests"
     // npx playwright test order-history-and-tracking  --project='iPhone15-pro-landscape'
 
-    {
-      name: 'iPhone15-pro-landscape',
-      use: {
-        ...devices['iPhone 15 Pro landscape'],
-        headless: false,
-      }
-    }
+    // {
+    //   name: 'iPhone15-pro-landscape',
+    //   use: {
+    //     ...devices['iPhone 15 Pro landscape'],
+    //     // headless: false,
+    //   }
+    // }
   ]
 });
 
