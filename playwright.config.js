@@ -16,7 +16,7 @@ export default defineConfig({
   testDir: './tests',
   // workers are test number > fullyParallel true > every test run as separate worker, if 
   // false . need to setup workers
-  fullyParallel: false,
+  fullyParallel: true,
   // workers can be 1, 2, 3
   workers: 1,
   // Reporters in www.playwright > list reports
