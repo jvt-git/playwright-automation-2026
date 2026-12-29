@@ -17,7 +17,11 @@ test.describe('Login validation and submission', () => {
 
     // 2. Submit the active test account credentials with Enter and verify successful authentication.
     await loginPage.fillCredentials(email, password);
+    const loginResponse = loginPage.waitForLoginResponse();
     await loginPage.submitWithEnter();
+    if ((await loginResponse).status() === 429) {
+      test.skip(true, 'The login endpoint is rate-limited; rerun after the limit resets.');
+    }
     await expect(loginPage.form).toBeHidden();
     await expect(loginPage.page).not.toHaveURL(/\/store\/login(?:$|[?#])/);
   });

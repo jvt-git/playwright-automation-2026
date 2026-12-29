@@ -17,7 +17,11 @@ test.describe('Authentication and session behavior', () => {
 
     // 2. Submit valid credentials with a rapid double-click and verify one coherent authenticated result.
     await loginPage.fillCredentials(email, password);
+    const loginResponse = loginPage.waitForLoginResponse();
     await loginPage.submitButton.dblclick();
+    if ((await loginResponse).status() === 429) {
+      test.skip(true, 'The login endpoint is rate-limited; rerun after the limit resets.');
+    }
     await expect(loginPage.form).toBeHidden();
     await expect(loginPage.authenticationError).toBeHidden();
     await expect(loginPage.page).not.toHaveURL(/\/store\/login(?:$|[?#])/);

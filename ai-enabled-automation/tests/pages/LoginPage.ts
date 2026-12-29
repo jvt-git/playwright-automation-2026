@@ -16,6 +16,7 @@ export class LoginPage {
   readonly emailRequiredError: Locator;
   readonly passwordRequiredError: Locator;
   readonly authenticationError: Locator;
+  readonly invalidEmailError: Locator;
 
   constructor(readonly page: Page) {
     this.heading = page.getByRole('heading', { name: 'Welcome back!' });
@@ -30,6 +31,7 @@ export class LoginPage {
     this.emailRequiredError = page.getByTestId('err-login-email');
     this.passwordRequiredError = page.getByTestId('err-login-password');
     this.authenticationError = page.getByTestId('login-error-msg');
+    this.invalidEmailError = page.locator('.alert.alert-error');
   }
 
   async goto() {
@@ -47,6 +49,12 @@ export class LoginPage {
 
   async submit() {
     await this.submitButton.click();
+  }
+
+  waitForLoginResponse() {
+    return this.page.waitForResponse((response) =>
+      response.url() === LoginPage.url && response.request().method() === 'POST'
+    );
   }
 
   async submitWithEnter() {

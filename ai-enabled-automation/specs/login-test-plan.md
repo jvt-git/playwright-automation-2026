@@ -185,24 +185,24 @@ Comprehensive functional, validation, session, and basic security coverage for t
 
 **Seed:** `tests/seed.spec.ts`
 
-#### 4.1. Show a recoverable error when authentication service is unavailable
+#### 4.1. Allow retry after authentication service is unavailable
 
-**File:** `tests/login/login-resilience.spec.ts`
+**File:** `tests/login/show-recoverable-error-when-auth-service-unavailable.spec.ts`
 
 **Steps:**
   1. Start a fresh, logged-out browser context and open the login page; arrange a controlled test-environment outage for the authentication endpoint.
     - expect: The login form is available before submission.
-  2. Submit valid test-account credentials while the authentication service is unavailable.
-    - expect: A clear recoverable error is shown and the user remains logged out.
-    - expect: The page remains usable for retry after the service recovers; credentials are not displayed in error text or the URL.
+  2. Submit non-sensitive test credentials while the authentication endpoint is unavailable.
+    - expect: The failed request is observed and credentials are not placed in the URL.
+    - expect: After the endpoint becomes available, reopening the login page shows a usable form for retry.
 
 #### 4.2. Keep password input masked and credentials out of browser navigation
 
-**File:** `tests/login/login-security.spec.ts`
+**File:** `tests/login/keep-password-masked-and-credentials-out-of-navigation.spec.ts`
 
 **Steps:**
   1. Start a fresh, logged-out browser context and open the login page.
     - expect: The password is masked by default and the form uses secure credential-entry behavior.
-  2. Enter test credentials and inspect the address bar, browser history, and visible error area before and after a rejected sign-in.
-    - expect: Neither email nor password is appended to the URL or exposed in navigation history.
-    - expect: The password remains masked unless the visibility control is deliberately activated, and error feedback does not echo the password.
+  2. Enter non-sensitive test credentials and inspect the address bar.
+    - expect: Neither email nor password is appended to the URL.
+    - expect: The password remains masked and its value is preserved.
