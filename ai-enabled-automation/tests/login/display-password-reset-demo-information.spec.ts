@@ -1,13 +1,16 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 
 test.describe('Login page and controls', () => {
   test('Display password reset demo information', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+
     // 1. Open the login page and verify the Forgot password link is visible.
-    await page.goto('http://localhost:3000/store/login');
-    await expect(page.getByTestId('forgot-password-link')).toBeVisible();
+    await loginPage.goto();
+    await expect(loginPage.forgotPasswordLink).toBeVisible();
 
     // 2. Accept the demo alert and verify its message and that the login form remains available.
-    const alertHandled = page.waitForEvent('dialog').then(async (dialog) => {
+    const alertHandled = loginPage.page.waitForEvent('dialog').then(async (dialog) => {
       expect(dialog.type()).toBe('alert');
       expect(dialog.message()).toContain('Password reset: check your email');
       expect(dialog.message()).toContain('demo mode');
@@ -15,9 +18,9 @@ test.describe('Login page and controls', () => {
       await dialog.accept();
     });
 
-    await page.getByTestId('forgot-password-link').click();
+    await loginPage.forgotPasswordLink.click();
     await alertHandled;
-    await expect(page.getByTestId('store-login-form')).toBeVisible();
-    await expect(page.getByTestId('login-submit-btn')).toBeVisible();
+    await expect(loginPage.form).toBeVisible();
+    await expect(loginPage.submitButton).toBeVisible();
   });
 });

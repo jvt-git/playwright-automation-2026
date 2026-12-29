@@ -1,19 +1,20 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 
 test.describe('Login validation and submission', () => {
   test('Reject submission with both fields empty', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+
     // 1. Open the login page and verify both credential fields are empty.
-    await page.goto('http://localhost:3000/store/login');
-    const email = page.getByTestId('login-email');
-    const password = page.getByTestId('login-password');
-    await expect(email).toBeEmpty();
-    await expect(password).toBeEmpty();
+    await loginPage.goto();
+    await expect(loginPage.emailInput).toBeEmpty();
+    await expect(loginPage.passwordInput).toBeEmpty();
 
     // 2. Submit without values and verify required feedback with no navigation or authentication.
-    await page.getByTestId('login-submit-btn').click();
-    await expect(page.getByTestId('err-login-email')).toBeVisible();
-    await expect(page.getByTestId('err-login-password')).toBeVisible();
-    await expect(page.getByTestId('store-login-form')).toBeVisible();
-    await expect(page).toHaveURL('http://localhost:3000/store/login');
+    await loginPage.submit();
+    await expect(loginPage.emailRequiredError).toBeVisible();
+    await expect(loginPage.passwordRequiredError).toBeVisible();
+    await expect(loginPage.form).toBeVisible();
+    await expect(loginPage.page).toHaveURL(LoginPage.url);
   });
 });

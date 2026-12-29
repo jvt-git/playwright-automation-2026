@@ -1,24 +1,24 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 
 test.describe('Resilience and credential safety', () => {
   test('Keep password input masked and credentials out of browser navigation', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+
     // 1. Open the login page and verify password input is masked by default.
-    await page.goto('http://localhost:3000/store/login');
-    const password = page.getByTestId('login-password');
-    await expect(password).toHaveAttribute('type', 'password');
+    await loginPage.goto();
+    await expect(loginPage.passwordInput).toHaveAttribute('type', 'password');
 
     // 2. Submit non-sensitive test credentials and verify the rejected response does not expose them.
     const email = 'security-check@example.test';
     const testPassword = 'security-check-password';
-    await page.getByTestId('login-email').fill(email);
-    await password.fill(testPassword);
-    await page.getByTestId('login-submit-btn').click();
+    await loginPage.fillCredentials(email, testPassword);
+    await loginPage.submit();
 
-    const error = page.getByTestId('login-error-msg');
-    await expect(error).toHaveText('Invalid email or password.');
-    await expect(error).not.toContainText(testPassword);
-    await expect(page).toHaveURL('http://localhost:3000/store/login');
-    await expect(page).not.toHaveURL(new RegExp(encodeURIComponent(email)));
-    await expect(page).not.toHaveURL(new RegExp(encodeURIComponent(testPassword)));
+    await expect(loginPage.authenticationError).toHaveText('Invalid email or password.');
+    await expect(loginPage.authenticationError).not.toContainText(testPassword);
+    await expect(loginPage.page).toHaveURL(LoginPage.url);
+    await expect(loginPage.page).not.toHaveURL(new RegExp(encodeURIComponent(email)));
+    await expect(loginPage.page).not.toHaveURL(new RegExp(encodeURIComponent(testPassword)));
   });
 });

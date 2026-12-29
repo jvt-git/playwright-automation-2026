@@ -1,14 +1,19 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { StoreRegisterPage } from '../pages/StoreRegisterPage';
 
 test.describe('Login page and controls', () => {
   test('Navigate to account creation from login', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+    const registerPage = new StoreRegisterPage(page);
+
     // 1. Open the login page and verify the form is visible.
-    await page.goto('http://localhost:3000/store/login');
-    await expect(page.getByTestId('store-login-form')).toBeVisible();
+    await loginPage.goto();
+    await expect(loginPage.form).toBeVisible();
 
     // 2. Activate Create account and verify the registration page is displayed.
-    await page.locator('#go-to-register').click();
+    await loginPage.openRegistration();
     await expect(page).toHaveURL(/\/store\/register$/);
-    await expect(page.getByRole('heading', { name: 'Create your account' })).toBeVisible();
+    await expect(registerPage.heading).toBeVisible();
   });
 });

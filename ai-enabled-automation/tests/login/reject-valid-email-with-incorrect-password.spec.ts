@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 
 const email = process.env.LOGIN_TEST_EMAIL;
 
@@ -7,21 +8,20 @@ test.describe('Authentication and session behavior', () => {
     test.skip(!email, 'Set LOGIN_TEST_EMAIL to a known active test-account email.');
     if (!email) return;
 
+    const loginPage = new LoginPage(page);
+
     // 1. Open the login page and verify the user starts unauthenticated.
-    await page.goto('http://localhost:3000/store/login');
-    await expect(page.getByTestId('store-login-form')).toBeVisible();
+    await loginPage.goto();
+    await expect(loginPage.form).toBeVisible();
 
     // 2. Submit the known email with an incorrect password and verify generic rejection without credential exposure.
     const incorrectPassword = 'incorrect-test-password';
-    await page.getByTestId('login-email').fill(email);
-    await page.getByTestId('login-password').fill(incorrectPassword);
-    await page.getByTestId('login-submit-btn').click();
-
-    const error = page.getByTestId('login-error-msg');
-    await expect(error).toHaveText('Invalid email or password.');
-    await expect(error).not.toContainText(incorrectPassword);
-    await expect(page.getByTestId('store-login-form')).toBeVisible();
-    await expect(page).toHaveURL('http://localhost:3000/store/login');
-    await expect(page).not.toHaveURL(new RegExp(encodeURIComponent(incorrectPassword)));
+    await loginPage.fillCredentials(email, incorrectPassword);
+    await loginPage.submit();
+    await expect(loginPage.authenticationError).toHaveText('Invalid email or password.');
+    await expect(loginPage.authenticationError).not.toContainText(incorrectPassword);
+    await expect(loginPage.form).toBeVisible();
+    await expect(loginPage.page).toHaveURL(LoginPage.url);
+    await expect(loginPage.page).not.toHaveURL(new RegExp(encodeURIComponent(incorrectPassword)));
   });
 });

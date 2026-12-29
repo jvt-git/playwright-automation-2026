@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 
 const email = process.env.LOGIN_TEST_EMAIL;
 const password = process.env.LOGIN_TEST_PASSWORD;
@@ -8,15 +9,16 @@ test.describe('Authentication and session behavior', () => {
     test.skip(!email || !password, 'Set LOGIN_TEST_EMAIL and LOGIN_TEST_PASSWORD to an active test account.');
     if (!email || !password) return;
 
-    // 1. Sign in, then navigate directly to the login page and verify the authenticated user is not prompted again.
-    await page.goto('http://localhost:3000/store/login');
-    await page.getByTestId('login-email').fill(email);
-    await page.getByTestId('login-password').fill(password);
-    await page.getByTestId('login-submit-btn').click();
-    await expect(page.getByTestId('store-login-form')).toBeHidden();
+    const loginPage = new LoginPage(page);
 
-    await page.goto('http://localhost:3000/store/login');
-    await expect(page.getByTestId('store-login-form')).toBeHidden();
-    await expect(page).not.toHaveURL(/\/store\/login(?:$|[?#])/);
+    // 1. Sign in, then navigate directly to the login page and verify the authenticated user is not prompted again.
+    await loginPage.goto();
+    await loginPage.fillCredentials(email, password);
+    await loginPage.submit();
+    await expect(loginPage.form).toBeHidden();
+
+    await loginPage.goto();
+    await expect(loginPage.form).toBeHidden();
+    await expect(loginPage.page).not.toHaveURL(/\/store\/login(?:$|[?#])/);
   });
 });

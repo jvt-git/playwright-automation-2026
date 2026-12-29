@@ -1,13 +1,16 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 
 test.describe('Resilience and credential safety', () => {
   test('Show a recoverable error when authentication service is unavailable', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+
     // 1. Open the login page and verify the form is available before simulating an outage.
-    await page.goto('http://localhost:3000/store/login');
-    await expect(page.getByTestId('store-login-form')).toBeVisible();
+    await loginPage.goto();
+    await expect(loginPage.form).toBeVisible();
 
     // 2. Abort the login POST, submit non-sensitive credentials, and verify recovery without credential exposure.
-    await page.route('**/store/login', async (route) => {
+    await loginPage.page.route('**/store/login', async (route) => {
       if (route.request().method() === 'POST') {
         await route.abort('failed');
       } else {
@@ -16,16 +19,14 @@ test.describe('Resilience and credential safety', () => {
     });
 
     const password = 'non-sensitive-test-value';
-    await page.getByTestId('login-email').fill('outage-check@example.test');
-    await page.getByTestId('login-password').fill(password);
-    await page.getByTestId('login-submit-btn').click();
+    await loginPage.fillCredentials('outage-check@example.test', password);
+    await loginPage.submit();
 
-    const error = page.getByRole('alert');
-    await expect(error).toBeVisible();
-    await expect(error).not.toContainText(password);
-    await expect(page).not.toHaveURL(new RegExp(encodeURIComponent(password)));
+    await expect(loginPage.authenticationError).toBeVisible();
+    await expect(loginPage.authenticationError).not.toContainText(password);
+    await expect(loginPage.page).not.toHaveURL(new RegExp(encodeURIComponent(password)));
 
-    await page.unroute('**/store/login');
-    await expect(page.getByTestId('store-login-form')).toBeVisible();
+    await loginPage.page.unroute('**/store/login');
+    await expect(loginPage.form).toBeVisible();
   });
 });
