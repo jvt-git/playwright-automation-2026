@@ -4,13 +4,15 @@
       "C:\\Program Files\\nodejs\\node.exe",
       "C:\\Jv\\GitQAMokymai\\playwright-automation-2026\\playwright-automation-2026\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "--project=chrome"
+      "basics/store-registration.spec.js",
+      "--project=chrome",
+      "--headed"
     ],
     "configFile": "C:\\Jv\\GitQAMokymai\\playwright-automation-2026\\playwright-automation-2026\\playwright.config.js",
     "rootDir": "C:/Jv/GitQAMokymai/playwright-automation-2026/playwright-automation-2026/tests",
     "failOnFlakyTests": false,
     "forbidOnly": false,
-    "fullyParallel": false,
+    "fullyParallel": true,
     "globalSetup": null,
     "globalTeardown": null,
     "globalTimeout": 0,
@@ -167,53 +169,402 @@
   },
   "suites": [
     {
-      "title": "info\\firstTest.spec.js",
-      "file": "info/firstTest.spec.js",
+      "title": "basics\\store-registration.spec.js",
+      "file": "basics/store-registration.spec.js",
       "column": 0,
       "line": 0,
-      "specs": [
+      "specs": [],
+      "suites": [
         {
-          "title": "My first test case",
-          "ok": true,
-          "tags": [],
-          "tests": [
+          "title": "eStore account registration",
+          "file": "basics/store-registration.spec.js",
+          "line": 30,
+          "column": 6,
+          "specs": [
             {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chrome",
-              "projectName": "chrome",
-              "results": [
+              "title": "shows the registration form and optional contact fields",
+              "ok": true,
+              "tags": [],
+              "tests": [
                 {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1634,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-17T12:48:00.940Z",
+                  "timeout": 30000,
                   "annotations": [],
-                  "attachments": []
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1369,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T07:31:49.551Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
                 }
               ],
-              "status": "expected"
+              "id": "031e33f62ef0524d394d-66475da5b21db3d881fc",
+              "file": "basics/store-registration.spec.js",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "shows errors when required fields are empty",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1000,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T07:31:52.200Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "031e33f62ef0524d394d-4f6ad8d4040436d3e6d1",
+              "file": "basics/store-registration.spec.js",
+              "line": 40,
+              "column": 5
+            },
+            {
+              "title": "rejects an invalid email address",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1964,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T07:31:53.224Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "031e33f62ef0524d394d-590dbd2f422fb0a1dd69",
+              "file": "basics/store-registration.spec.js",
+              "line": 50,
+              "column": 5
+            },
+            {
+              "title": "rejects an email address from a non-public domain",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2095,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T07:31:55.219Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "031e33f62ef0524d394d-7fbbd73c37bc18d64a9f",
+              "file": "basics/store-registration.spec.js",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "rejects a password shorter than eight characters",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2006,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T07:31:57.340Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "031e33f62ef0524d394d-30ac51bc186baba02c2e",
+              "file": "basics/store-registration.spec.js",
+              "line": 74,
+              "column": 5
+            },
+            {
+              "title": "rejects passwords that do not match",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1914,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T07:31:59.374Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "031e33f62ef0524d394d-789b0bcad99a4305da2a",
+              "file": "basics/store-registration.spec.js",
+              "line": 86,
+              "column": 5
+            },
+            {
+              "title": "requires a confirmation when a password is entered",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1924,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T07:32:01.315Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "031e33f62ef0524d394d-c9fe54d145b8794ea3bc",
+              "file": "basics/store-registration.spec.js",
+              "line": 98,
+              "column": 5
+            },
+            {
+              "title": "requires acceptance of the terms",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1966,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T07:32:03.264Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "031e33f62ef0524d394d-a1d9f19bef3dad14eaa6",
+              "file": "basics/store-registration.spec.js",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "requires GDPR consent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1859,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T07:32:05.255Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "031e33f62ef0524d394d-92bf772b8b8b67d28897",
+              "file": "basics/store-registration.spec.js",
+              "line": 121,
+              "column": 5
+            },
+            {
+              "title": "rejects a first name containing only whitespace",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1904,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T07:32:07.136Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "031e33f62ef0524d394d-69abfc6b508f0a611f41",
+              "file": "basics/store-registration.spec.js",
+              "line": 132,
+              "column": 5
+            },
+            {
+              "title": "creates an account with the minimum-length password and optional fields blank",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2475,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T07:32:09.064Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "031e33f62ef0524d394d-330c724db75d57f53146",
+              "file": "basics/store-registration.spec.js",
+              "line": 144,
+              "column": 5
             }
-          ],
-          "id": "13223843961b90f5df82-554fea0ad7f20e0835e5",
-          "file": "info/firstTest.spec.js",
-          "line": 3,
-          "column": 6
+          ]
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-17T12:48:00.285Z",
-    "duration": 3742.603,
-    "expected": 1,
+    "startTime": "2026-12-29T07:31:49.139Z",
+    "duration": 22980.192000000003,
+    "expected": 11,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
